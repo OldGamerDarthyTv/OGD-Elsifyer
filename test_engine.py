@@ -15,7 +15,7 @@ def plugin(p, records, masters=(), flags=0):
 
 class EngineTests(unittest.TestCase):
     def setUp(self):
-        self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name);self.data=self.root/'Data';self.data.mkdir()
+        self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name).resolve();self.data=self.root/'Data';self.data.mkdir()
         plugin(self.data/'Fallout4.esm',rec(b'GMST',0x800),flags=1)
         # mai leggere il plugins.txt vero del PC durante i test
         q=mock.patch.object(ogd_elsifyer,'plugins_txt',return_value=self.root/'plugins.txt',create=True);q.start();self.addCleanup(q.stop)
